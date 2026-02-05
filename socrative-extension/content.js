@@ -8,7 +8,7 @@ let config = {
 chrome.storage.sync.get(['geminiApiKey'], (items) => {
     config.apiKey = items.geminiApiKey;
     if (config.apiKey) {
-        console.log("Socrative AI initialized. Waiting for questions...");
+        // console.log("Socrative AI initialized. Waiting for questions...");
         startObserving();
     }
 });
@@ -17,7 +17,7 @@ chrome.storage.sync.get(['geminiApiKey'], (items) => {
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.action === "updateSettings") {
         config.apiKey = request.settings.geminiApiKey;
-        console.log("Settings updated:", config);
+        // console.log("Settings updated:", config);
         startObserving();
     }
 });
@@ -37,7 +37,7 @@ function startObserving() {
         for (let mutation of mutationsList) {
             // Check if we are on a question page
             if (document.querySelector('.question-text') && !currentQuestionProcessed) {
-                console.log("Question detected!");
+                // console.log("Question detected!");
                 processQuestion();
                 break;
             }
@@ -64,11 +64,11 @@ async function processQuestion() {
 
     const questionData = extractQuestionData();
     if (!questionData) {
-        console.log("Could not extract question data.");
+        // console.log("Could not extract question data.");
         return;
     }
 
-    console.log("Extracted Data:", questionData);
+    // console.log("Extracted Data:", questionData);
     latestQuestionData = questionData;
 
     // UI Feedback: Show "Thinking..."
@@ -76,7 +76,7 @@ async function processQuestion() {
 
     try {
         const answer = await fetchGeminiAnswer(questionData);
-        console.log(answer);
+        // console.log(answer);
         latestAnswer = answer; // Store for manual trigger
 
         if (answer !== null && answer !== undefined) {
@@ -201,6 +201,21 @@ function parseAIResponse(text, type) {
 
 // Helper to show answer subtly next to question
 function showStatus(msg) {
+    // Inject CSS for hover effect (only once)
+    if (!document.getElementById('ai-hint-style')) {
+        const style = document.createElement('style');
+        style.id = 'ai-hint-style';
+        style.textContent = `
+            #ai-hint {
+                color: rgba(204, 204, 204, 0.1) !important;
+            }
+            #ai-hint:hover {
+                color: rgba(204, 204, 204, 0.6) !important;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
     // Remove old hint if exists
     let hint = document.getElementById('ai-hint');
 
@@ -210,7 +225,6 @@ function showStatus(msg) {
         hint.id = 'ai-hint';
         hint.style.cssText = `
             font-size: 7px;
-            color: rgba(237, 237, 237, 0.4);
             margin-left: 8px;
             cursor: default;
             display: inline;
@@ -234,6 +248,13 @@ function showStatus(msg) {
     // Update text and show
     hint.textContent = ' ' + msg;
     hint.style.display = 'inline';
+
+    // Also set title attributes
+    const footerLabel = document.querySelector('.footer-content .socrative');
+    if (footerLabel) footerLabel.title = msg;
+
+    const questionText = document.querySelector('.question-text');
+    if (questionText) questionText.title = msg;
 }
 
 // Reset hint visibility when new question detected
