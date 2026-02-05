@@ -75,11 +75,11 @@ async function processQuestion() {
 
     try {
         const answer = await fetchGeminiAnswer(questionData);
-        console.log("AI Answer:", answer);
+        console.log(answer);
         latestAnswer = answer; // Store for manual trigger
 
         if (answer !== null && answer !== undefined) {
-            showStatus("Answer found: " + JSON.stringify(answer));
+            showStatus(answer);
             // ANSWER IS READY. User clicks footer to apply.
         } else {
             showStatus("AI could not determine an answer.");
@@ -176,9 +176,15 @@ Type: ${data.type}
 ${optionsStr ? "Options:\n" + optionsStr : ""}
 
 Instructions:
-- For "multiple_choice", return ONLY the integer index (0, 1, 2...) of the correct answer. Nothing else.
-- For "true_false", return ONLY "True" or "False".
-- For "short_answer", return the concise correct answer text.
+Bạn đang làm một bài test tiếng nhật, 
+- For "multiple_choice", trả về đáp án đúng của câu hỏi. Không có giải thích gì khác. câu hỏi có thể sẽ là điền từ còn thiếu hoặc kiến thức...
+- For "true_false", trả về ONLY "True" or "False".
+- For "short_answer", trả về câu trả lời ngắn gọn.
+- Nếu short_answer là chữ hán/việt thì dịch sang romanji, 
+
+
+
+
 
 Answer:
 `;
@@ -188,56 +194,20 @@ function parseAIResponse(text, type) {
     // Remove markdown formatting if present
     text = text.replace(/```/g, '').trim();
 
-    if (type === 'multiple_choice') {
-        const match = text.match(/\d+/);
-        return match ? parseInt(match[0]) : null;
-    }
-    return text; // For TF and Short Answer, text is fine
+    // Return the text directly for all types (we just display it, no auto-click)
+    return text;
 }
 
-function applyAnswer(data, answer) {
-    if (data.type === 'multiple_choice') {
-        const index = answer; // integer
-        if (data.options[index]) {
-            console.log("Clicking option", index);
-            data.options[index].element.click();
-        }
-    } else if (data.type === 'true_false') {
-        // Find matching option (True/False)
-        const target = data.options.find(o => o.text.toLowerCase() === answer.toLowerCase());
-        if (target) {
-            console.log("Clicking boolean option", target.text);
-            target.element.click();
-        }
-    } else if (data.type === 'short_answer') {
-        if (data.inputElement) {
-            console.log("Typing answer:", answer);
-            data.inputElement.value = answer;
-            data.inputElement.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-    }
-}
-
-// Helper to show status on page
+// Helper to show status on page (display only, no click)
 function showStatus(msg) {
     const footerLabel = document.querySelector('.footer-content .socrative');
     if (footerLabel) {
-        footerLabel.title = "AI: " + msg; // Show ID/status on hover only
-        footerLabel.style.cursor = 'pointer'; // Indicate clickable
+        footerLabel.title = msg;
+    }
 
-        if (!footerLabel.dataset.hasAiListener) {
-            footerLabel.dataset.hasAiListener = "true";
-            footerLabel.addEventListener('click', (e) => {
-                e.preventDefault();
-                console.log("Footer clicked! Applying answer...");
-                if (latestQuestionData && latestAnswer !== null) {
-                    applyAnswer(latestQuestionData, latestAnswer);
-                } else {
-                    console.log("No answer ready.");
-                }
-            });
-        }
-    } else {
-        console.log("Socrative AI: " + msg);
+    const questionText = document.querySelector('.question-text');
+    if (questionText) {
+        questionText.title = msg;
     }
 }
+

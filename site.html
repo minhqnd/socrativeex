@@ -1,0 +1,197 @@
+<html lang="en" data-jetski-tab-id="1024413346" data-whatintent="mouse" data-whatinput="mouse">
+
+<head>
+    <title>Socrative</title>
+    <link rel="manifest" href="https://assets.socrative.com/manifest.webmanifest">
+    <link rel="icon" href="https://assets.socrative.com/favicon.ico" sizes="32x32">
+    <link rel="icon" href="https://assets.socrative.com/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="https://assets.socrative.com/apple-touch-icon.png">
+    <meta name="viewport"
+        content="user-scalable=no, initial-scale=1.0, maximum-scale=1, minimum-scale=1, width=device-width">
+    <meta name="theme-color" content="#8cb4d2">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="google" content="notranslate">
+    <meta http-equiv="Content-Language" content="en">
+    <meta name="MobileOptimized" content="480">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="color-scheme" content="only light">
+    <style>
+        @import url('https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i|Roboto+Mono:300|Roboto:500&subset=latin-ext');
+    </style>
+    <script src="/config.js"></script>
+    <script src="https://assets.socrative.com/libs/pubnub-4.20.0.min.js"></script>
+    <script>var pubnubConfig = {
+            subscribeKey: window.APP_CONFIG.PUBNUB_SUBSCRIBE_KEY,
+            origin: 'pubsub.pubnub.com',
+            ssl: true
+        };
+        window.pubnub = new PubNub(pubnubConfig);</script>
+    <link type="text/css" rel="stylesheet" href="https://assets.socrative.com/5.0.0/css/student.min.css">
+</head>
+
+<body id="body" theme="light">
+    <div id="student-page-container">
+        <div id="student-header-container">
+            <div id="base-header">
+                <div style="color: rgb(255, 255, 255);"><svg class="student-header-logo" width="31" height="40"
+                        fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"
+                            d="m14.736 16.483-2.863 4.934a1.8 1.8 0 0 1-1.55.893h-5.7c-.63 0-1.234-.341-1.55-.893L.236 16.483a1.802 1.802 0 0 1 0-1.785l2.837-4.934a1.8 1.8 0 0 1 1.55-.893h5.7a1.8 1.8 0 0 1 1.55.893l2.864 4.934a1.802 1.802 0 0 1 0 1.785Zm-4.413 10.079h-5.7c-.63 0-1.234.34-1.55.892L.236 32.388a1.802 1.802 0 0 0 0 1.785l2.837 4.935c.316.55.92.892 1.55.892h5.7c.63 0 1.235-.341 1.55-.892l2.837-4.935a1.802 1.802 0 0 0 0-1.785l-2.837-4.934a1.798 1.798 0 0 0-1.55-.892ZM25.69 0h-5.7a1.8 1.8 0 0 0-1.55.892l-2.863 4.935a1.803 1.803 0 0 0 0 1.785l2.837 4.934c.315.551.92.892 1.55.892h5.726c.63 0 1.235-.34 1.55-.892l2.837-4.934a1.802 1.802 0 0 0 0-1.785L27.24.892A1.798 1.798 0 0 0 25.69 0Zm0 17.69h-5.7c-.63 0-1.234.341-1.55.893l-2.863 4.934a1.802 1.802 0 0 0 0 1.785l2.837 4.934a1.8 1.8 0 0 0 1.55.893h5.726a1.8 1.8 0 0 0 1.55-.893l2.837-4.934a1.802 1.802 0 0 0 0-1.785l-2.837-4.934a1.798 1.798 0 0 0-1.55-.893Z">
+                        </path>
+                    </svg></div>
+                <div id="header-room-name-container" class="">
+                    <div id="header-room-name" class="no-menu"><span class="font-mono">CUCU</span></div>
+                </div>
+                <div class="header-menu-button"><svg class="header-menu-bars" width="26px" height="16px"
+                        viewBox="0 0 26 16">
+                        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                            <g transform="translate(-281.000000, -23.000000)">
+                                <g>
+                                    <g>
+                                        <g transform="translate(280.000000, 22.000000)">
+                                            <rect x="0" y="0" width="28" height="28"></rect>
+                                            <g transform="translate(2.000000, 1.000000)" stroke="#FFFFFF"
+                                                stroke-width="2" stroke-linecap="round">
+                                                <path d="M0,1 L24,1"></path>
+                                                <path d="M0,8 L24,8"></path>
+                                                <path d="M0,15 L24,15"></path>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </svg></div>
+                <div id="header-user-name-container">
+                    <div id="header-user-name">
+                        <div style="display: flex; flex-direction: row; align-items: center;">
+                            <div
+                                style="color: white; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                Menu</div><svg class="username-chevron" width="10px" height="6px" viewBox="0 0 10 6">
+                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <g transform="translate(-294.000000, -25.000000)" stroke="#ffffff" stroke-width="2">
+                                        <g transform="translate(0.000000, -1.000000)">
+                                            <g transform="translate(56.000000, 1.000000)">
+                                                <polyline
+                                                    transform="translate(243.000000, 28.000000) scale(-1, -1) rotate(-270.000000) translate(-243.000000, -28.000000) "
+                                                    points="245 32 241 28 245 24"></polyline>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                        <div id="account-menu-container">
+                            <div id="account-menu" style="display: none;"><i data-icon="f"></i>
+                                <ul>
+                                    <li>REFRESH</li>
+                                    <li>LOG OUT<div class="app-version">v5.0.0</div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="status-container"></div>
+        <div id="content-container">
+            <div id="main-content" style="min-height: calc(-67px + 100vh);">
+                <div>
+                    <div class="progress-container">
+                        <div class="quiz-progress clearfix">
+                            <div class="quiz-progress-container"><span class="quiz-progress-text">1 of 5</span></div>
+                        </div>
+                    </div>
+                    <div class="clearfix">
+                        <div id="take-quiz-master-container" class="take-quiz-master-container">
+                            <div id="question-container">
+                                <div class="mc-question">
+                                    <div class="question-header-container clearfix no-image">
+                                        <div class="question-explanation-container clearfix no-image">
+                                            <div class="question-text">
+                                                <pre>What is the world's longest river?</pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="question-answer-container">
+                                        <div class="mc-answer-area">
+                                            <div class="mc-answer-option">
+                                                <div class="mc-answer-option-container"><span
+                                                        class="answer-option-letter">A</span>
+                                                    <div class="answerContentWrapper">
+                                                        <div class="mc-answer-option-text">
+                                                            <pre><p>The Mississippi River</p></pre>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mc-answer-option">
+                                                <div class="mc-answer-option-container"><span
+                                                        class="answer-option-letter">B</span>
+                                                    <div class="answerContentWrapper">
+                                                        <div class="mc-answer-option-text">
+                                                            <pre><p>The Nile River</p></pre>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mc-answer-option">
+                                                <div class="mc-answer-option-container"><span
+                                                        class="answer-option-letter">C</span>
+                                                    <div class="answerContentWrapper">
+                                                        <div class="mc-answer-option-text">
+                                                            <pre><p>The Danube River</p></pre>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mc-answer-option">
+                                                <div class="mc-answer-option-container"><span
+                                                        class="answer-option-letter">D</span>
+                                                    <div class="answerContentWrapper">
+                                                        <div class="mc-answer-option-text">
+                                                            <pre><p>The Amazon River</p></pre>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mc-answer-option">
+                                                <div class="mc-answer-option-container"><span
+                                                        class="answer-option-letter">E</span>
+                                                    <div class="answerContentWrapper">
+                                                        <div class="mc-answer-option-text">
+                                                            <pre>The Yangtze River</pre>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="nav-container"><button id="submit-button"
+                                            class="button button-primary button-large" disabled="">Submit
+                                            Answer</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="nav-pagination"></div>
+                </div>
+            </div>
+        </div>
+        <footer class="vertical-align" id="footer">
+            <div class="footer vertical-align-middle">
+                <div class="footer-content clearfix"><span class="socrative" title="AI: Answer found: 3"
+                        style="cursor: pointer;" data-has-ai-listener="true">Socrative</span></div>
+            </div>
+        </footer>
+    </div>
+    <script>var SOCRATIVE = SOCRATIVE || {}; SOCRATIVE.initTemplateLoader = { start: function () { document.getElementById("body").insertAdjacentHTML("beforeend", '<div id="loader"><div class="spinner"><div class="bounce1"></div><div class="bounce2"></div><div class="bounce3"></div></div><div id="loader-message">Loading.</div></div>'); var a = 0, b = document.getElementById("loader-message"), c = function () { a++, a > 9 && (b.innerHTML = "Still working on it."), a > 16 && (b.innerHTML = "We're making progress."), a > 24 && (b.innerHTML = "Did you know? Socrative supports teachers in over 150 countries!"), a > 34 && (b.innerHTML = "Did you know? Socrative users have created over 6 million quizzes!") }; this.intervalId = setInterval(c, 1e3) }, stop: function () { var a = document.getElementById("loader"); null != a && a.parentNode.removeChild(a), clearInterval(this.intervalId) } }, SOCRATIVE.checkTime = { start: function () { var a = this, b = function () { SOCRATIVE.initTemplateLoader.start(), a.reset() }; this.intervalId = setInterval(b, 3e3) }, reset: function () { clearInterval(this.intervalId) } }, SOCRATIVE.checkTime.start();</script>
+    <script src="https://assets.socrative.com/5.0.0/js/common.bundle.min.js"></script>
+    <script src="https://assets.socrative.com/5.0.0/js/student.bundle.min.js"></script>
+    <div class="fixed inset-0 pointer-events-none z-101 pt-8 bg-transparent flex items-center flex-col justify-start">
+    </div>
+</body>
+
+</html>
