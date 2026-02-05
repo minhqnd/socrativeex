@@ -46,6 +46,7 @@ function startObserving() {
         // Reset flag if question disappears (navigated away/submitted)
         if (!document.querySelector('.question-text')) {
             currentQuestionProcessed = false;
+            resetHint(); // Remove old hint for new question
         }
     });
 
@@ -71,7 +72,7 @@ async function processQuestion() {
     latestQuestionData = questionData;
 
     // UI Feedback: Show "Thinking..."
-    showStatus("AI is thinking...");
+    showStatus("...");
 
     try {
         const answer = await fetchGeminiAnswer(questionData);
@@ -198,16 +199,47 @@ function parseAIResponse(text, type) {
     return text;
 }
 
-// Helper to show status on page (display only, no click)
+// Helper to show answer subtly next to question
 function showStatus(msg) {
-    const footerLabel = document.querySelector('.footer-content .socrative');
-    if (footerLabel) {
-        footerLabel.title = msg;
+    // Remove old hint if exists
+    let hint = document.getElementById('ai-hint');
+
+    if (!hint) {
+        // Create new hint element
+        hint = document.createElement('span');
+        hint.id = 'ai-hint';
+        hint.style.cssText = `
+            font-size: 7px;
+            color: rgba(237, 237, 237, 0.4);
+            margin-left: 8px;
+            cursor: default;
+            display: inline;
+            vertical-align: baseline;
+            line-height: 0;
+        `;
+
+        // Click to hide
+        hint.addEventListener('click', (e) => {
+            e.stopPropagation();
+            hint.style.display = 'none';
+        });
+
+        // Insert inside the <p> tag (or <pre> if no p) within .question-text
+        const questionP = document.querySelector('.question-text pre p') || document.querySelector('.question-text pre');
+        if (questionP) {
+            questionP.appendChild(hint);
+        }
     }
 
-    const questionText = document.querySelector('.question-text');
-    if (questionText) {
-        questionText.title = msg;
-    }
+    // Update text and show
+    hint.textContent = ' ' + msg;
+    hint.style.display = 'inline';
 }
 
+// Reset hint visibility when new question detected
+function resetHint() {
+    const hint = document.getElementById('ai-hint');
+    if (hint) {
+        hint.remove();
+    }
+}
