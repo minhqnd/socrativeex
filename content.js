@@ -26,27 +26,45 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
 let observer = null;
 let currentQuestionProcessed = false;
+let lastQuestionText = ''; // Track question text to detect navigation
+let isProcessing = false; // Prevent loop
 
 function startObserving() {
-    const targetNode = document.body; // Broad observer, but we filter in callback
+    const targetNode = document.body;
     const configObs = { childList: true, subtree: true };
 
     if (observer) observer.disconnect();
 
     observer = new MutationObserver((mutationsList) => {
-        for (let mutation of mutationsList) {
-            // Check if we are on a question page
-            if (document.querySelector('.question-text') && !currentQuestionProcessed) {
-                // console.log("Question detected!");
-                processQuestion();
-                break;
-            }
-        }
+        // Ignore mutations from our own hint element
+        const isOurMutation = mutationsList.some(m =>
+            m.target.id === 'ai-hint' ||
+            m.target.id === 'ai-hint-style' ||
+            m.target.closest?.('#ai-hint')
+        );
+        if (isOurMutation || isProcessing) return;
 
-        // Reset flag if question disappears (navigated away/submitted)
-        if (!document.querySelector('.question-text')) {
+        const questionEl = document.querySelector('.question-text');
+
+        if (questionEl) {
+            // Get text excluding our hint
+            const hint = questionEl.querySelector('#ai-hint');
+            const currentText = questionEl.innerText.replace(hint?.textContent || '', '').trim();
+
+            // Detect if question changed (navigation) or is new
+            if (currentText && currentText !== lastQuestionText) {
+                lastQuestionText = currentText;
+                currentQuestionProcessed = false;
+                resetHint();
+            }
+
+            if (!currentQuestionProcessed) {
+                processQuestion();
+            }
+        } else {
+            lastQuestionText = '';
             currentQuestionProcessed = false;
-            resetHint(); // Remove old hint for new question
+            resetHint();
         }
     });
 
@@ -56,39 +74,37 @@ function startObserving() {
 // --- Core Logic ---
 
 async function processQuestion() {
-    if (!config.apiKey) return;
-    currentQuestionProcessed = true; // Prevent looping on same question
+    if (!config.apiKey || isProcessing) return;
+    currentQuestionProcessed = true;
+    isProcessing = true; // Prevent observer loop
 
     // allow UI to settle
-    await new Promise(r => setTimeout(r, 1000));
+    await new Promise(r => setTimeout(r, 500));
 
     const questionData = extractQuestionData();
     if (!questionData) {
-        // console.log("Could not extract question data.");
+        isProcessing = false;
         return;
     }
 
-    // console.log("Extracted Data:", questionData);
     latestQuestionData = questionData;
-
-    // UI Feedback: Show "Thinking..."
     showStatus("...");
 
     try {
         const answer = await fetchGeminiAnswer(questionData);
-        // console.log(answer);
-        latestAnswer = answer; // Store for manual trigger
+        latestAnswer = answer;
 
         if (answer !== null && answer !== undefined) {
             showStatus(answer);
-            // ANSWER IS READY. User clicks footer to apply.
         } else {
-            showStatus("AI could not determine an answer.");
+            showStatus("?");
         }
     } catch (error) {
         console.error("Gemini API Error:", error);
-        showStatus("Error: " + error.message);
+        showStatus("Error");
     }
+
+    isProcessing = false;
 }
 
 function extractQuestionData() {
